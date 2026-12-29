@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  /* Taken from the logo: polished platinum on black. Colour comes only from the work. */
+  --color-ink: #050505;
+  --color-coal: #161615;
+  --color-metal: #dedbd7;
+  --color-plate: #edebe8;
+  --color-lead: #5a5753;
+  --color-ash: #a8a49f;
+
+  --font-display: var(--font-funnel-display), system-ui, sans-serif;
+  --font-sans: var(--font-funnel-sans), system-ui, sans-serif;
+
+  --radius-control: 10px;
+  --radius-frame: 14px;
+
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: #050505;
+    color: #edebe8;
+  }
+  .on-dark ::selection {
+    background: #dedbd7;
+    color: #050505;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility band {
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+}
+
+@utility title-xl {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+@utility title-lg {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+@utility title-md {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+@utility lede {
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.5;
+}
+
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-underline-offset 0.25s var(--ease-settle);
+  &:hover {
+    text-underline-offset: 0.45em;
+  }
+}
+
+/* One authored moment: a new screen wipes in when the visitor picks a business. */
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wipe {
+    animation: wipe 0.9s var(--ease-settle);
+  }
+  .arrive {
+    animation: arrive 0.4s var(--ease-settle) backwards;
+  }
+}
