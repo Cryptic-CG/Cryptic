@@ -197,7 +197,7 @@ function Feature({ slug, className, sizes, wide }: { slug: WorkSlug; className: 
         </div>
       </div>
       <h3 className="title-md mt-5">
-        <Link href={`/demos/${slug}`} className="after:absolute after:inset-0">{w.name}</Link>
+        <Link href={`/demos/${slug}`} prefetch={false} className="after:absolute after:inset-0">{w.name}</Link>
       </h3>
       <p className="mt-1 max-w-xl text-lg text-lead">{w.summary}</p>
     </article>

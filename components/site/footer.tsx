@@ -39,7 +39,7 @@ function FooterList({ title, links }: { title: string; links: { href: string; la
       <ul className="mt-3">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="inline-block py-1.5 transition-colors hover:text-white">
+            <Link href={l.href} prefetch={l.href.startsWith("/demos/") ? false : undefined} className="inline-block py-1.5 transition-colors hover:text-white">
               {l.label}
             </Link>
           </li>

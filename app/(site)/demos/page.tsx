@@ -28,6 +28,7 @@ export default function Demos() {
           <div className={`wrap grid items-center gap-12 py-16 lg:gap-20 lg:py-28 ${i % 2 ? "lg:grid-cols-[1fr_1.45fr]" : "lg:grid-cols-[1.45fr_1fr]"}`}>
             <Link
               href={`/demos/${w.slug}`}
+              prefetch={false}
               aria-label={`Open the ${w.name} demo site`}
               className={`relative block pr-[12%] pb-[8%] ${i % 2 ? "lg:order-last" : ""}`}
             >
@@ -45,6 +46,7 @@ export default function Demos() {
               <p className="mt-5 opacity-85">Built with {demoStack.join(", ")}</p>
               <Link
                 href={`/demos/${w.slug}`}
+                prefetch={false}
                 style={{ background: w.tone.accent, color: w.tone.accentFg }}
                 className="mt-8 inline-flex min-h-12 items-center rounded-control px-6 font-medium transition-opacity hover:opacity-85"
               >
